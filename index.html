@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+background:url("d2.jpg") center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.lock-screen{
+width:100%;
+max-width:400px;
+text-align:center;
+color:white;
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+}
+
+.time{
+font-size:70px;
+font-weight:bold;
+}
+
+.date{
+font-size:20px;
+margin-bottom:40px;
+}
+
+.passcode{
+display:grid;
+grid-template-columns:repeat(3,80px);
+gap:15px;
+justify-content:center;
+}
+
+.btn{
+width:80px;
+height:80px;
+border-radius:50%;
+border:none;
+font-size:28px;
+background:rgba(255,255,255,.2);
+color:white;
+backdrop-filter:blur(10px);
+}
+
+.dots{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:30px;
+}
+
+.dot{
+width:15px;
+height:15px;
+border:2px solid white;
+border-radius:50%;
+}
+
+.fill{
+background:white;
+}
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.35);
+}
+.lock-screen{
+position:relative;
+z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lock-screen">
+
+<div class="time" id="time"></div>
+<div class="date" id="date"></div>
+
+<h3>Enter Passcode ❤️</h3>
+
+<div class="dots">
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+<div class="passcode">
+<button class="btn" onclick="addNum(1)">1</button>
+<button class="btn" onclick="addNum(2)">2</button>
+<button class="btn" onclick="addNum(3)">3</button>
+
+<button class="btn" onclick="addNum(4)">4</button>
+<button class="btn" onclick="addNum(5)">5</button>
+<button class="btn" onclick="addNum(6)">6</button>
+
+<button class="btn" onclick="addNum(7)">7</button>
+<button class="btn" onclick="addNum(8)">8</button>
+<button class="btn" onclick="addNum(9)">9</button>
+
+<button class="btn" onclick="clearPass()">⌫</button>
+<button class="btn" onclick="addNum(0)">0</button>
+<button class="btn">❤️</button>
+</div>
+
+</div>
+
+<script>
+
+const PASSWORD="1006"; // birthday date
+
+let entered="";
+
+function addNum(num){
+
+entered+=num;
+
+document.querySelectorAll(".dot")
+[entered.length-1]
+.classList.add("fill");
+
+if(entered.length===4){
+
+if(entered===PASSWORD){
+
+window.location.href="scecond.html";
+
+}else{
+
+alert("Wrong Password 😝");
+
+entered="";
+
+document.querySelectorAll(".dot")
+.forEach(dot=>dot.classList.remove("fill"));
+}
+}
+}
+
+function clearPass(){
+entered=entered.slice(0,-1);
+
+document.querySelectorAll(".dot")
+[entered.length]
+?.classList.remove("fill");
+}
+
+function updateTime(){
+
+let now=new Date();
+
+document.getElementById("time").innerHTML=
+now.toLocaleTimeString([],{
+hour:"2-digit",
+minute:"2-digit"
+});
+
+document.getElementById("date").innerHTML=
+now.toDateString();
+}
+
+setInterval(updateTime,1000);
+updateTime();
+
+
+</script>
+
+</body>
+</html>
